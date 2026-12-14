@@ -12,6 +12,7 @@ app.add_middleware(
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://192.168.1.3:5173",
+        "https://qlinic-1.onrender.com",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
