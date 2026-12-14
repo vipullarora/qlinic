@@ -4,7 +4,7 @@ import Background from "./Background";
 import Intro from "./Intro";
 import Logo from "./Logo";
 
-const API = "http://192.168.1.3:8000";
+const API = "https://qlinic-jprn.onrender.com";
 
 const FEATURES = [
   {
