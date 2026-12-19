@@ -4,8 +4,7 @@ import Background from "./Background";
 import Intro from "./Intro";
 import Logo from "./Logo";
 
-const API = "https://qlinic-jprn.onrender.com";
-
+const API = "https://qlinic-api.onrender.com";
 const FEATURES = [
   {
     key: "token",
