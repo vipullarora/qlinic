@@ -80,17 +80,13 @@ export default function StaffPage({
             {serving ? (
               <>
                 <div className="serving-stage__num">#{serving.number}</div>
-                <div className="serving-stage__name">{serving.name}</div>
+                <div className="serving-stage__name">Visitor</div>
                 {serving.is_emergency && (
                   <div className="serving-stage__badge">
                     <span className="tag-emergency">EMERGENCY</span>
                   </div>
                 )}
                 <div className="serving-stage__details">
-                  <div className="serving-detail">
-                    <span className="serving-detail__label">Phone</span>
-                    <span className="serving-detail__value">{serving.phone || "—"}</span>
-                  </div>
                   <div className="serving-detail">
                     <span className="serving-detail__label">Doctor</span>
                     <span className="serving-detail__value">
@@ -169,7 +165,7 @@ export default function StaffPage({
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Name</th>
+                      <th>Visitor</th>
                       <th>Doctor</th>
                       <th>Status</th>
                       <th className="col-wait">Wait</th>
@@ -186,7 +182,7 @@ export default function StaffPage({
                         >
                           <td className="cell-num">#{p.number}</td>
                           <td className="cell-name">
-                            <span>{p.name}</span>
+                            <span>Visitor</span>
                             {p.is_emergency && <span className="tag-emergency">EMERGENCY</span>}
                           </td>
                           <td className="cell-muted">{doc ? doc.name : "—"}</td>

@@ -1,28 +1,28 @@
 /* ==========================================================================
-   QLINIC — DARK PREMIUM DESIGN SYSTEM
+   QLINIC — LIGHT PREMIUM DESIGN SYSTEM
    Fonts: Inter (UI), Pacifico (wordmark only)
    ========================================================================== */
 
 :root {
-  --bg: #0b1020;
-  --surface: #121a2e;
-  --surface-glass: rgba(18, 26, 46, 0.78);
-  --surface-elevated: rgba(23, 33, 58, 0.88);
-  --surface-input: rgba(11, 16, 32, 0.72);
-  --border: rgba(148, 163, 184, 0.15);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent-start: #2dd4bf;
-  --accent-end: #6366f1;
-  --accent-gradient: linear-gradient(135deg, #2dd4bf, #6366f1);
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-elevated: #ffffff;
+  --surface-input: #ffffff;
+  --border: #dce3ec;
+  --border-strong: #b9c6d6;
+  --text: #172033;
+  --muted: #5d6b82;
+  --accent-start: #0f766e;
+  --accent-end: #4f46e5;
+  --accent-gradient: linear-gradient(135deg, #0f766e, #4f46e5);
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;
   --radius-card: 20px;
   --radius-control: 12px;
-  --shadow-card: 0 20px 50px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shadow-soft: 0 10px 30px rgba(2, 6, 23, 0.35);
+  --shadow-card: 0 16px 40px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.07);
 }
 
 *,
@@ -73,7 +73,7 @@ select {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.08), transparent 40%),
     radial-gradient(circle at 88% 92%, rgba(99, 102, 241, 0.1), transparent 42%),
     var(--bg);
 }
@@ -90,7 +90,7 @@ select {
   height: 520px;
   top: -180px;
   left: -140px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.24), transparent 70%);
   animation: blobDriftA 30s ease-in-out infinite alternate;
 }
 
@@ -108,7 +108,7 @@ select {
   height: 420px;
   top: 42%;
   left: 55%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.1), transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.1), transparent 70%);
   animation: blobDriftA 30s ease-in-out infinite alternate-reverse;
 }
 
@@ -124,8 +124,8 @@ select {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(100, 116, 139, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 78%);
 }
@@ -145,7 +145,7 @@ select {
   padding: 24px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 25% 20%, rgba(45, 212, 191, 0.16), transparent 45%),
+    radial-gradient(circle at 25% 20%, rgba(15, 118, 110, 0.16), transparent 45%),
     radial-gradient(circle at 75% 80%, rgba(99, 102, 241, 0.2), transparent 48%),
     var(--bg);
   transition: opacity 0.5s ease;
@@ -174,7 +174,7 @@ select {
   height: 380px;
   top: -80px;
   left: -80px;
-  background: rgba(45, 212, 191, 0.28);
+  background: rgba(15, 118, 110, 0.28);
 }
 
 .intro-glow--indigo {
@@ -204,7 +204,7 @@ select {
 .intro-logo-wrap {
   opacity: 0;
   animation: logoSpring 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
-  filter: drop-shadow(0 12px 32px rgba(45, 212, 191, 0.28));
+  filter: drop-shadow(0 12px 32px rgba(15, 118, 110, 0.28));
 }
 
 .intro-wordmark {
@@ -262,7 +262,7 @@ select {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--border);
-  background: rgba(11, 16, 32, 0.76);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -336,8 +336,8 @@ select {
 
 .segmented-switch__link.is-active {
   background: var(--accent-gradient);
-  color: #0b1020;
-  box-shadow: 0 6px 18px rgba(45, 212, 191, 0.22);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
 }
 
 .app-main {
@@ -374,9 +374,9 @@ select {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5eead4;
-  background: rgba(45, 212, 191, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.24);
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(15, 118, 110, 0.24);
 }
 
 .hero__title {
@@ -391,7 +391,7 @@ select {
 }
 
 .hero__line-white {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .hero__line-gradient {
@@ -418,7 +418,7 @@ select {
   font-size: clamp(1.85rem, 4vw, 2.5rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .staff-header__subtitle {
@@ -512,14 +512,14 @@ select {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #2dd4bf;
+  color: #0f766e;
   margin-bottom: 4px;
 }
 
 .card__title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   letter-spacing: -0.015em;
 }
 
@@ -573,9 +573,9 @@ select {
 
 .input:focus {
   outline: none;
-  border-color: #2dd4bf;
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
-  background: rgba(11, 16, 32, 0.92);
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .select {
@@ -588,8 +588,8 @@ select {
 }
 
 .select option {
-  background: #121a2e;
-  color: #e2e8f0;
+  background: #ffffff;
+  color: var(--text);
 }
 
 .checkbox-row {
@@ -627,7 +627,7 @@ select {
 .form-error {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #fca5a5;
+  color: #b42318;
   padding: 9px 12px;
   border-radius: 10px;
   background: rgba(239, 68, 68, 0.12);
@@ -669,8 +669,8 @@ select {
 
 .btn-primary {
   background: var(--accent-gradient);
-  color: #0b1020;
-  box-shadow: 0 8px 24px rgba(45, 212, 191, 0.18);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.18);
 }
 
 .btn-secondary {
@@ -685,7 +685,7 @@ select {
 }
 
 .btn-ghost {
-  background: rgba(18, 26, 46, 0.65);
+  background: rgba(255, 255, 255, 0.88);
   border-color: var(--border);
   color: var(--text);
   backdrop-filter: blur(12px);
@@ -700,7 +700,7 @@ select {
 .btn-danger {
   background: rgba(239, 68, 68, 0.14);
   border-color: rgba(239, 68, 68, 0.38);
-  color: #fca5a5;
+  color: #b42318;
 }
 
 .btn-danger:hover:not(:disabled) {
@@ -715,7 +715,7 @@ select {
   border-color: rgba(99, 102, 241, 0.34);
   box-shadow:
     0 20px 50px rgba(2, 6, 23, 0.5),
-    0 0 0 1px rgba(45, 212, 191, 0.08);
+    0 0 0 1px rgba(15, 118, 110, 0.08);
 }
 
 .token-card__head {
@@ -734,7 +734,7 @@ select {
   border-radius: 12px;
   background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fcd34d;
+  color: #92400e;
   font-size: 0.88rem;
 }
 
@@ -771,7 +771,7 @@ select {
 .token-hero__name {
   font-size: 1.08rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .token-stats {
@@ -787,7 +787,7 @@ select {
   gap: 4px;
   padding: 14px;
   border-radius: 14px;
-  background: rgba(11, 16, 32, 0.62);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--border);
   text-align: center;
 }
@@ -803,7 +803,7 @@ select {
 .stat-box__value {
   font-size: 1.45rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .progress-wrap {
@@ -865,7 +865,7 @@ select {
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(11, 16, 32, 0.65);
+  background: rgba(255, 255, 255, 0.84);
   border: 1px solid var(--border);
 }
 
@@ -891,12 +891,12 @@ select {
 
 .status-result__num {
   font-weight: 700;
-  color: #5eead4;
+  color: #0f766e;
 }
 
 .status-result__name {
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .status-result__meta {
@@ -920,7 +920,7 @@ select {
   gap: 14px;
   padding: 18px;
   border-radius: 16px;
-  background: rgba(11, 16, 32, 0.56);
+  background: rgba(255, 255, 255, 0.80);
   border: 1px solid var(--border);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -952,9 +952,9 @@ select {
   justify-content: center;
   font-size: 0.96rem;
   font-weight: 800;
-  color: #0b1020;
+  color: #ffffff;
   background: var(--accent-gradient);
-  box-shadow: 0 8px 20px rgba(45, 212, 191, 0.2);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.2);
 }
 
 .doctor-card__body {
@@ -966,7 +966,7 @@ select {
 .doctor-card__name {
   font-size: 1rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .doctor-card__specialty {
@@ -986,7 +986,7 @@ select {
 
 .doctor-card__fee {
   font-weight: 700;
-  color: #5eead4;
+  color: #0f766e;
 }
 
 .doctor-card__sep {
@@ -1028,25 +1028,25 @@ select {
 }
 
 .badge--waiting {
-  color: #fcd34d;
+  color: #92400e;
   background: rgba(245, 158, 11, 0.14);
   border-color: rgba(245, 158, 11, 0.28);
 }
 
 .badge--serving {
-  color: #4ade80;
+  color: #166534;
   background: rgba(34, 197, 94, 0.14);
   border-color: rgba(34, 197, 94, 0.3);
 }
 
 .badge--done {
-  color: #94a3b8;
+  color: #5d6b82;
   background: rgba(148, 163, 184, 0.12);
   border-color: rgba(148, 163, 184, 0.24);
 }
 
 .badge--cancelled {
-  color: #fca5a5;
+  color: #b42318;
   background: rgba(239, 68, 68, 0.12);
   border-color: rgba(239, 68, 68, 0.24);
 }
@@ -1058,13 +1058,13 @@ select {
 }
 
 .avail-badge--available {
-  color: #4ade80;
+  color: #166534;
   background: rgba(34, 197, 94, 0.12);
   border-color: rgba(34, 197, 94, 0.28);
 }
 
 .avail-badge--busy {
-  color: #f87171;
+  color: #b42318;
   background: rgba(239, 68, 68, 0.12);
   border-color: rgba(239, 68, 68, 0.28);
 }
@@ -1082,7 +1082,7 @@ select {
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #fecaca;
+  color: #991b1b;
   background: rgba(239, 68, 68, 0.22);
   border: 1px solid rgba(239, 68, 68, 0.42);
 }
@@ -1094,7 +1094,7 @@ select {
   border-radius: 6px;
   font-size: 0.66rem;
   font-weight: 700;
-  color: #c7d2fe;
+  color: #3730a3;
   background: rgba(99, 102, 241, 0.22);
   border: 1px solid rgba(99, 102, 241, 0.42);
 }
@@ -1107,7 +1107,7 @@ select {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #4ade80;
+  color: #166534;
   background: rgba(34, 197, 94, 0.12);
   border: 1px solid rgba(34, 197, 94, 0.26);
   flex-shrink: 0;
@@ -1138,7 +1138,7 @@ select {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(11, 16, 32, 0.52);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -1146,7 +1146,7 @@ select {
 .queue-row--mine {
   background: rgba(99, 102, 241, 0.14);
   border-color: rgba(99, 102, 241, 0.48);
-  box-shadow: inset 3px 0 0 #2dd4bf;
+  box-shadow: inset 3px 0 0 #0f766e;
 }
 
 .queue-row__left {
@@ -1159,13 +1159,13 @@ select {
 
 .queue-row__num {
   font-weight: 700;
-  color: #5eead4;
+  color: #0f766e;
   font-variant-numeric: tabular-nums;
 }
 
 .queue-row__name {
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .queue-row__right {
@@ -1223,7 +1223,7 @@ select {
 }
 
 .serving-panel {
-  border-color: rgba(45, 212, 191, 0.28);
+  border-color: rgba(15, 118, 110, 0.28);
 }
 
 .serving-stage {
@@ -1236,8 +1236,8 @@ select {
   padding: 28px 20px;
   border-radius: 16px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.14), transparent 65%),
-    rgba(11, 16, 32, 0.65);
+    radial-gradient(circle at 50% 0%, rgba(15, 118, 110, 0.14), transparent 65%),
+    rgba(255, 255, 255, 0.84);
   border: 1px solid var(--border);
   margin-bottom: 18px;
 }
@@ -1257,7 +1257,7 @@ select {
   margin-top: 10px;
   font-size: 1.4rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .serving-stage__badge {
@@ -1275,7 +1275,7 @@ select {
 .serving-detail {
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(18, 26, 46, 0.72);
+  background: rgba(255, 255, 255, 0.90);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -1293,7 +1293,7 @@ select {
 .serving-detail__value {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
   word-break: break-word;
 }
 
@@ -1342,7 +1342,7 @@ select {
 
 .cell-num {
   font-weight: 700;
-  color: #5eead4;
+  color: #0f766e;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1353,7 +1353,7 @@ select {
   flex-wrap: wrap;
   gap: 8px;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .cell-muted {
@@ -1379,7 +1379,7 @@ select {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(11, 16, 32, 0.52);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
 }
 
@@ -1393,7 +1393,7 @@ select {
 .doctor-load-row__name {
   font-size: 0.94rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .doctor-load-row__meta {
@@ -1414,7 +1414,7 @@ select {
   padding: 32px 16px;
   border-radius: 14px;
   border: 1px dashed rgba(148, 163, 184, 0.22);
-  background: rgba(11, 16, 32, 0.35);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 500;
@@ -1434,9 +1434,9 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #2dd4bf;
-  background: rgba(45, 212, 191, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.22);
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(15, 118, 110, 0.22);
 }
 
 .empty-state__icon svg {
@@ -1464,7 +1464,7 @@ select {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(18, 26, 46, 0.94);
+  background: rgba(255, 255, 255, 0.98);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(16px);
@@ -1480,7 +1480,7 @@ select {
   height: 8px;
   flex-shrink: 0;
   border-radius: 999px;
-  background: #2dd4bf;
+  background: #0f766e;
 }
 
 .toast--success .toast__dot {
@@ -1574,13 +1574,13 @@ select {
 
 @keyframes pulseRing {
   0% {
-    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55);
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(45, 212, 191, 0);
+    box-shadow: 0 0 0 8px rgba(15, 118, 110, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
   }
 }
 

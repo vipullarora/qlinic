@@ -100,13 +100,35 @@ def row_to_dict(row):
     return dict(row) if row else None
 
 
-def get_avg_minutes():
-    conn = get_conn()
+def get_avg_minutes(doctor_id=None, conn=None):
+    owns_conn = conn is None
+    conn = conn or get_conn()
+    if doctor_id is not None:
+        row = conn.execute(
+            "SELECT AVG(done_at - serving_at) AS avg_sec, COUNT(*) AS n "
+            "FROM tokens WHERE status = 'done' AND serving_at IS NOT NULL "
+            "AND done_at IS NOT NULL AND doctor_id = ?",
+            (doctor_id,),
+        ).fetchone()
+        if row["n"] and row["avg_sec"]:
+            result = max(1, round(row["avg_sec"] / 60))
+            if owns_conn:
+                conn.close()
+            return result
+        doctor = conn.execute(
+            "SELECT avg_minutes FROM doctors WHERE id = ?", (doctor_id,)
+        ).fetchone()
+        if doctor:
+            result = max(1, int(doctor["avg_minutes"]))
+            if owns_conn:
+                conn.close()
+            return result
     row = conn.execute(
         "SELECT AVG(done_at - serving_at) AS avg_sec, COUNT(*) AS n "
         "FROM tokens WHERE status = 'done' AND serving_at IS NOT NULL AND done_at IS NOT NULL"
     ).fetchone()
-    conn.close()
+    if owns_conn:
+        conn.close()
     if row["n"] and row["avg_sec"]:
         return max(1, round(row["avg_sec"] / 60))
     return DEFAULT_AVG_MINUTES
@@ -137,20 +159,32 @@ def view_queue():
         "ORDER BY is_emergency DESC, number"
     ).fetchall()
     conn.close()
-    return [row_to_dict(r) for r in rows]
+    # The public queue needs no contact details. Keep the fields used by both UIs.
+    return [
+        {
+            "number": r["number"],
+            "status": r["status"],
+            "is_emergency": bool(r["is_emergency"]),
+            "doctor_id": r["doctor_id"],
+        }
+        for r in rows
+    ]
 
 
 @app.post("/next", summary="Call Next Token")
 def call_next():
     conn = get_conn()
+    conn.execute("BEGIN IMMEDIATE")
     serving = conn.execute("SELECT * FROM tokens WHERE status = 'serving' LIMIT 1").fetchone()
     if serving is not None:
+        conn.commit()
         conn.close()
         return {"message": "Someone is already being served. Complete first."}
     row = conn.execute(
         "SELECT * FROM tokens WHERE status = 'waiting' ORDER BY is_emergency DESC, number LIMIT 1"
     ).fetchone()
     if row is None:
+        conn.commit()
         conn.close()
         return {"message": "Queue is empty"}
     conn.execute(
@@ -158,8 +192,12 @@ def call_next():
         (time.time(), row["number"]),
     )
     conn.commit()
-    result = dict(row)
-    result["status"] = "serving"
+    result = {
+        "number": row["number"],
+        "status": "serving",
+        "is_emergency": bool(row["is_emergency"]),
+        "doctor_id": row["doctor_id"],
+    }
     conn.close()
     return result
 
@@ -167,8 +205,10 @@ def call_next():
 @app.post("/complete", summary="Complete Current Token")
 def complete_current():
     conn = get_conn()
+    conn.execute("BEGIN IMMEDIATE")
     row = conn.execute("SELECT * FROM tokens WHERE status = 'serving' LIMIT 1").fetchone()
     if row is None:
+        conn.commit()
         conn.close()
         return {"message": "No one is being served"}
     conn.execute(
@@ -176,19 +216,24 @@ def complete_current():
         (time.time(), row["number"]),
     )
     conn.commit()
-    result = dict(row)
-    result["status"] = "done"
+    result = {
+        "number": row["number"],
+        "status": "done",
+        "doctor_id": row["doctor_id"],
+    }
     conn.close()
     return result
 
 
 @app.post("/cancel/{number}", summary="Cancel Token")
-def cancel_token(number: int):
+def cancel_token(number: int, phone: str):
     conn = get_conn()
-    row = conn.execute("SELECT * FROM tokens WHERE number = ?", (number,)).fetchone()
+    row = conn.execute(
+        "SELECT * FROM tokens WHERE number = ? AND phone = ?", (number, phone)
+    ).fetchone()
     if row is None:
         conn.close()
-        return {"message": "Token not found"}
+        return {"message": "No waiting token found for this number and phone"}
     if row["status"] != "waiting":
         conn.close()
         return {"message": "Only waiting tokens can be cancelled"}
@@ -196,24 +241,6 @@ def cancel_token(number: int):
     conn.commit()
     conn.close()
     return {"message": f"Token {number} cancelled"}
-
-
-@app.get("/check-alerts", summary="Check Who Is Near Turn")
-def check_alerts():
-    conn = get_conn()
-    rows = conn.execute(
-        "SELECT * FROM tokens WHERE status = 'waiting' ORDER BY number LIMIT 2"
-    ).fetchall()
-    alerts = []
-    for person in rows:
-        if person["alerted"] == 0:
-            msg = f"{person['name']}, your token number {person['number']} is coming up soon!"
-            print(f"SMS to {person['phone']}: {msg}")
-            conn.execute("UPDATE tokens SET alerted = 1 WHERE number = ?", (person["number"],))
-            alerts.append({"phone": person["phone"], "message": msg})
-    conn.commit()
-    conn.close()
-    return alerts
 
 
 @app.get("/wait-time/{number}", summary="Estimated Wait Time")
@@ -226,16 +253,28 @@ def wait_time(number: int):
     if me["status"] != "waiting":
         conn.close()
         return {"number": number, "status": me["status"], "people_ahead": 0, "estimated_wait_minutes": 0}
-    ahead = conn.execute(
-        "SELECT COUNT(*) FROM tokens WHERE status = 'waiting' AND number < ?", (number,)
-    ).fetchone()[0]
+    ahead_rows = conn.execute(
+        "SELECT doctor_id FROM tokens WHERE status = 'waiting' "
+        "AND (is_emergency > ? OR (is_emergency = ? AND number < ?)) "
+        "ORDER BY is_emergency DESC, number",
+        (me["is_emergency"], me["is_emergency"], number),
+    ).fetchall()
+    ahead = len(ahead_rows)
+    avg_minutes = get_avg_minutes(me["doctor_id"], conn)
+    estimated_wait = sum(get_avg_minutes(r["doctor_id"], conn) for r in ahead_rows)
+    serving = conn.execute(
+        "SELECT doctor_id, serving_at FROM tokens WHERE status = 'serving' LIMIT 1"
+    ).fetchone()
+    if serving:
+        service_minutes = get_avg_minutes(serving["doctor_id"], conn)
+        elapsed_minutes = max(0, (time.time() - serving["serving_at"]) / 60)
+        estimated_wait += max(0, service_minutes - elapsed_minutes)
     conn.close()
-    avg_minutes = get_avg_minutes()
     return {
         "number": number,
         "people_ahead": ahead,
         "avg_minutes": avg_minutes,
-        "estimated_wait_minutes": ahead * avg_minutes,
+        "estimated_wait_minutes": round(estimated_wait),
     }
 
 
@@ -256,16 +295,29 @@ def token_status(number: int, phone: str):
     if row is None:
         conn.close()
         return {"message": "No token found with this number and phone"}
-    ahead = conn.execute(
-        "SELECT COUNT(*) FROM tokens WHERE status = 'waiting' AND number < ?", (number,)
-    ).fetchone()[0]
+    ahead_rows = conn.execute(
+        "SELECT doctor_id FROM tokens WHERE status = 'waiting' "
+        "AND (is_emergency > ? OR (is_emergency = ? AND number < ?)) "
+        "ORDER BY is_emergency DESC, number",
+        (row["is_emergency"], row["is_emergency"], number),
+    ).fetchall()
+    ahead = len(ahead_rows) if row["status"] == "waiting" else 0
+    estimated_wait = sum(get_avg_minutes(r["doctor_id"], conn) for r in ahead_rows)
+    if row["status"] == "waiting":
+        serving = conn.execute(
+            "SELECT doctor_id, serving_at FROM tokens WHERE status = 'serving' LIMIT 1"
+        ).fetchone()
+        if serving:
+            service_minutes = get_avg_minutes(serving["doctor_id"], conn)
+            elapsed_minutes = max(0, (time.time() - serving["serving_at"]) / 60)
+            estimated_wait += max(0, service_minutes - elapsed_minutes)
     conn.close()
     return {
         "number": row["number"],
         "name": row["name"],
         "status": row["status"],
         "people_ahead": ahead,
-        "estimated_wait_minutes": ahead * get_avg_minutes() if row["status"] == "waiting" else 0,
+        "estimated_wait_minutes": round(estimated_wait) if row["status"] == "waiting" else 0,
     }
 
 

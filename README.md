@@ -16,10 +16,12 @@ A digital queue management app for clinics and banks. Patients get a token, see 
 - Doctor availability (waiting count, Available / Busy)
 - Emergency priority (emergency cases are called first)
 - Live queue, auto-refresh every 5 seconds
-- Staff console with Call next and Complete (one patient served at a time)
-- Estimated wait time based on average service time
+- Staff console with serialized Call next and Complete actions (at most one active service)
+- Priority-aware wait estimates based on the service-time history for each doctor, falling back to the doctor's configured average
 - Cancel token and check status by token number and phone
 - Browser alert and beep when your turn is near
+- Light theme with high-contrast text and controls
+- Public queue responses omit names and phone numbers; cancelling requires the token number and matching phone number
 
 ## Tech Stack
 
@@ -70,7 +72,8 @@ Open http://localhost:5173. To use the local backend, set `API` in `frontend/src
 
 ## Current Limitations
 
-- Alerts show in the browser and print in the server terminal; real SMS is planned.
+- Browser alerts and beeps run on the patient page; real SMS is not implemented yet.
+- The staff page and staff API actions do not have login or role-based access control yet. Add access control before using this with real patient data.
 - SQLite data on free hosting can reset on restart, so doctors may need to be added again.
 - Free Render services sleep when idle, so the first load can take about 50 seconds.
 

@@ -99,7 +99,7 @@ export default function PatientPage({
   async function handleCancel() {
     if (!myToken) return;
     setCancelling(true);
-    await onCancelToken(myToken.number);
+    await onCancelToken(myToken.number, myToken.phone);
     setCancelling(false);
   }
 
@@ -455,7 +455,6 @@ export default function PatientPage({
                     >
                       <div className="queue-row__left">
                         <span className="queue-row__num">#{p.number}</span>
-                        <span className="queue-row__name">{p.name}</span>
                         {isMine && <span className="tag-you">You</span>}
                         {p.is_emergency && <span className="tag-emergency">EMERGENCY</span>}
                       </div>

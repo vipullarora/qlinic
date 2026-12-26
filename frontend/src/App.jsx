@@ -144,7 +144,7 @@ export default function App() {
       const ahead = waitInfo.people_ahead;
       if (
         typeof ahead === "number" &&
-        ahead >= 1 &&
+        ahead >= 0 &&
         ahead <= 2 &&
         beepedTokenRef.current !== tokenNumber
       ) {
@@ -201,14 +201,6 @@ export default function App() {
     }
   }, [fetchWaitTime, markReachable, markUnreachable, maybeNotifyNearTurn]);
 
-  const fireCheckAlerts = useCallback(async () => {
-    try {
-      await fetch(`${API}/check-alerts`);
-    } catch {
-      // fire and forget
-    }
-  }, []);
-
   const refreshOwnWait = useCallback(async () => {
     const latestToken = myTokenRef.current;
     if (!latestToken) return;
@@ -224,10 +216,9 @@ export default function App() {
     pollAllRef.current = () => {
       fetchQueue();
       fetchDoctors();
-      fireCheckAlerts();
       refreshOwnWait();
     };
-  }, [fetchDoctors, fetchQueue, fireCheckAlerts, refreshOwnWait]);
+  }, [fetchDoctors, fetchQueue, refreshOwnWait]);
 
   // Single 5-second polling interval with empty dependency array and refs
   useEffect(() => {
@@ -278,9 +269,12 @@ export default function App() {
   );
 
   const handleCancelToken = useCallback(
-    async (number) => {
+    async (number, phone) => {
       try {
-        const res = await fetch(`${API}/cancel/${number}`, { method: "POST" });
+        const res = await fetch(
+          `${API}/cancel/${number}?phone=${encodeURIComponent(phone)}`,
+          { method: "POST" }
+        );
         const data = await res.json();
         if (!res.ok) {
           showToast(data?.message || "Could not cancel token.", "error");

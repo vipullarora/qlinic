@@ -1,9 +1,9 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  background-color: #0b1020;
-  color: #e2e8f0;
+  background-color: #f5f7fb;
+  color: #172033;
 }
