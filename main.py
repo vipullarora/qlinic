@@ -134,6 +134,37 @@ def get_avg_minutes(doctor_id=None, conn=None):
     return DEFAULT_AVG_MINUTES
 
 
+def get_avg_minutes_map(doctor_ids, conn):
+    """Resolve service durations with a bounded number of database queries."""
+    fallback = get_avg_minutes(conn=conn)
+    ids = {doctor_id for doctor_id in doctor_ids if doctor_id is not None}
+    if not ids:
+        return fallback, {}
+
+    history_rows = conn.execute(
+        "SELECT doctor_id, AVG(done_at - serving_at) AS avg_sec, COUNT(*) AS n "
+        "FROM tokens WHERE status = 'done' AND serving_at IS NOT NULL "
+        "AND done_at IS NOT NULL AND doctor_id IS NOT NULL GROUP BY doctor_id"
+    ).fetchall()
+    history = {
+        row["doctor_id"]: max(1, round(row["avg_sec"] / 60))
+        for row in history_rows
+        if row["n"] and row["avg_sec"]
+    }
+    doctor_rows = conn.execute("SELECT id, avg_minutes FROM doctors").fetchall()
+    configured = {row["id"]: max(1, int(row["avg_minutes"])) for row in doctor_rows}
+
+    result = {}
+    for doctor_id in ids:
+        if doctor_id in history:
+            result[doctor_id] = history[doctor_id]
+        elif doctor_id in configured:
+            result[doctor_id] = configured[doctor_id]
+        else:
+            result[doctor_id] = fallback
+    return fallback, result
+
+
 # ---------- Tokens ----------
 
 @app.post("/token", summary="Create Token")
@@ -260,13 +291,21 @@ def wait_time(number: int):
         (me["is_emergency"], me["is_emergency"], number),
     ).fetchall()
     ahead = len(ahead_rows)
-    avg_minutes = get_avg_minutes(me["doctor_id"], conn)
-    estimated_wait = sum(get_avg_minutes(r["doctor_id"], conn) for r in ahead_rows)
     serving = conn.execute(
         "SELECT doctor_id, serving_at FROM tokens WHERE status = 'serving' LIMIT 1"
     ).fetchone()
+    doctor_ids = [r["doctor_id"] for r in ahead_rows]
+    doctor_ids.append(me["doctor_id"])
     if serving:
-        service_minutes = get_avg_minutes(serving["doctor_id"], conn)
+        doctor_ids.append(serving["doctor_id"])
+    fallback, duration_by_doctor = get_avg_minutes_map(doctor_ids, conn)
+    def duration(doctor_id):
+        return duration_by_doctor.get(doctor_id, fallback)
+
+    avg_minutes = duration(me["doctor_id"])
+    estimated_wait = sum(duration(r["doctor_id"]) for r in ahead_rows)
+    if serving:
+        service_minutes = duration(serving["doctor_id"])
         elapsed_minutes = max(0, (time.time() - serving["serving_at"]) / 60)
         estimated_wait += max(0, service_minutes - elapsed_minutes)
     conn.close()
@@ -302,15 +341,23 @@ def token_status(number: int, phone: str):
         (row["is_emergency"], row["is_emergency"], number),
     ).fetchall()
     ahead = len(ahead_rows) if row["status"] == "waiting" else 0
-    estimated_wait = sum(get_avg_minutes(r["doctor_id"], conn) for r in ahead_rows)
+    serving = None
     if row["status"] == "waiting":
         serving = conn.execute(
             "SELECT doctor_id, serving_at FROM tokens WHERE status = 'serving' LIMIT 1"
         ).fetchone()
-        if serving:
-            service_minutes = get_avg_minutes(serving["doctor_id"], conn)
-            elapsed_minutes = max(0, (time.time() - serving["serving_at"]) / 60)
-            estimated_wait += max(0, service_minutes - elapsed_minutes)
+    doctor_ids = [r["doctor_id"] for r in ahead_rows]
+    if serving:
+        doctor_ids.append(serving["doctor_id"])
+    fallback, duration_by_doctor = get_avg_minutes_map(doctor_ids, conn)
+    def duration(doctor_id):
+        return duration_by_doctor.get(doctor_id, fallback)
+
+    estimated_wait = sum(duration(r["doctor_id"]) for r in ahead_rows)
+    if serving:
+        service_minutes = duration(serving["doctor_id"])
+        elapsed_minutes = max(0, (time.time() - serving["serving_at"]) / 60)
+        estimated_wait += max(0, service_minutes - elapsed_minutes)
     conn.close()
     return {
         "number": row["number"],
